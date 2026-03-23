@@ -1,0 +1,96 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "process",
+      "label": "Glory Arena: Build with MSVC",
+      "command": "${workspaceFolder}\\.vscode\\build-msvc.cmd",
+      "args": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$msCompile"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "detail": "Build Glory Arena by compiling and linking main.cpp and character.cpp into .build\\GloryArena.exe."
+    },
+    {
+      "type": "process",
+      "label": "Glory Arena: Run built exe",
+      "command": "${workspaceFolder}\\.build\\GloryArena.exe",
+      "args": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "dependsOn": "Glory Arena: Build with MSVC",
+      "detail": "Build and run .build\\GloryArena.exe in the integrated terminal."
+    },
+    {
+      "type": "process",
+      "label": "Glory Arena: Build raylib static lib",
+      "command": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+      "args": [
+        "-File",
+        "${workspaceFolder}\\tools\\build-raylib-lib.ps1"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "group": "none",
+      "detail": "Build the vendored raylib static library through the official VS2022 project with a sanitized environment."
+    },
+    {
+      "type": "process",
+      "label": "Glory Arena: Build battle window",
+      "command": "${workspaceFolder}\\tools\\build-raylib-window.cmd",
+      "args": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$msCompile"
+      ],
+      "group": "none",
+      "detail": "Build the minimal raylib battle window prototype into .build\\GloryArenaWindow.exe."
+    },
+    {
+      "type": "process",
+      "label": "Glory Arena: Run battle window",
+      "command": "${workspaceFolder}\\.build\\GloryArenaWindow.exe",
+      "args": [],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "dependsOn": "Glory Arena: Build battle window",
+      "group": "none",
+      "detail": "Build and run the minimal raylib battle window prototype."
+    },
+    {
+      "type": "cppbuild",
+      "label": "C/C++: cl.exe 生成活动文件",
+      "command": "cl.exe",
+      "args": [
+        "/Zi",
+        "/EHsc",
+        "/nologo",
+        "/Fe${fileDirname}\\${fileBasenameNoExtension}.exe",
+        "${file}"
+      ],
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "problemMatcher": [
+        "$msCompile"
+      ],
+      "group": "none",
+      "detail": "Single-file compile only. Do not use this for Glory Arena."
+    }
+  ]
+}

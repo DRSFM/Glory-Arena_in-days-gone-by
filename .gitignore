@@ -1,0 +1,10 @@
+.build/
+.stale-build/
+vendor/raylib/projects/VS2022/raylib/build/
+vendor/raylib/.git.upstream-backup/
+*.obj
+*.exe
+*.ilk
+*.pdb
+*.idb
+*.oldlocktest
