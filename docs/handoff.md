@@ -10,6 +10,7 @@
 - Visualization prep has now chosen a local `vendor/` dependency strategy and a bundled-font strategy.
 - The project now already contains vendored raylib sources and a Chinese-capable font asset for the future window prototype.
 - The project now has a first read-only raylib window executable that can open natively on this machine.
+- `Glory Arena` is now initialized as its own Git repository and pointed at the standalone GitHub remote.
 
 ## Recently Completed
 
@@ -26,22 +27,25 @@
 - Added `tools/build-raylib-lib.ps1` and verified that it builds the official raylib static library through MSBuild on this machine.
 - Added `visual_main.cpp` as the first minimal window entry point.
 - Added `tools/build-raylib-window.cmd` and verified `.build/GloryArenaWindow.exe` compiles and launches.
+- Initialized an independent Git repository inside `Glory Arena/`, set `origin` to `https://github.com/DRSFM/Glory-Arena_in-days-gone-by.git`, and created the initial local commit.
 
 ## Open Work
 
 - Decide whether the first visual milestone should remain auto-battle or immediately support manual player choice.
 - Decide whether `.stale-build/` should be deleted later once Windows releases old file handles.
 - Decide whether to keep target selection automatic or expose it to player input.
-- Decide whether vendored raylib should be trimmed before the first real project commit.
+- Decide whether vendored raylib should be trimmed after the repository is pushed and stable.
 - Decide whether the first interactive window milestone should show live combat playback or just live status snapshots.
+- Complete the first authenticated push to GitHub after local GitHub credentials are configured on this machine.
 
 ## Risks And Unknowns
 
 - `cl.exe` is still not in PATH, so future builds must continue through a VS build environment script unless PATH is configured.
 - Existing binary artifacts may not match future source changes once the code is updated.
+- The first `git push` is currently blocked by missing GitHub credentials in Git Credential Manager on this machine (`SEC_E_NO_CREDENTIALS`).
 
 ## Recommended Next Steps
 
-1. Replace static sample UI data in `visual_main.cpp` with real battle-state structures
-2. Decide the first interactive input: target choice or skill choice
-3. Prepare the initial GitHub repo and first clean commit boundary
+1. Complete GitHub login through Git Credential Manager and push `main` to `origin`
+2. Replace static sample UI data in `visual_main.cpp` with real battle-state structures
+3. Decide the first interactive input: target choice or skill choice

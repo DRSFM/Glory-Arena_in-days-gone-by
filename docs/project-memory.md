@@ -18,12 +18,14 @@ This file stores durable knowledge for the `Glory Arena` subproject.
 - Use `main.cpp` as the place for the smallest playable combat loop before introducing larger systems.
 - The first version of class identity should stay simple: one active skill and one passive flavor per role, resolved automatically before adding player choice menus.
 - The chosen visualization direction is a native 2D window route, with `raylib` as the planned first implementation path.
+- `Glory Arena` is maintained as an independent Git repository inside the workspace and is intended to push to `https://github.com/DRSFM/Glory-Arena_in-days-gone-by.git`.
 - Chinese UI text should be treated as a first-class requirement during visualization, not as a late polish task.
 - The preferred raylib integration strategy is project-local vendoring under `vendor/`, not reliance on a machine-wide global setup.
 - The preferred font strategy is a bundled Chinese-capable font asset under `assets/fonts/`.
 - The vendored `raylib` source is now present under `vendor/raylib/`.
 - The first Chinese-capable font asset is now present under `assets/fonts/NotoSansCJKsc-Regular.otf`.
 - On this machine, building raylib through the official VS2022 project requires sanitizing duplicate `Path/PATH` environment variables before calling `MSBuild`.
+- On this machine, the first push to GitHub requires Git Credential Manager login before `git push` will work.
 
 ## Shared Preferences
 
