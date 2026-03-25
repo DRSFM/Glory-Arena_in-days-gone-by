@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Glory Arena: Build and Debug",
+      "name": "Glory Arena: Console Battle",
       "type": "cppvsdbg",
       "request": "launch",
       "program": "${workspaceFolder}\\.build\\GloryArena.exe",
@@ -11,6 +11,18 @@
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal",
       "preLaunchTask": "Glory Arena: Build with MSVC"
+    },
+    {
+      "name": "Glory Arena: Battle Window",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}\\.build\\GloryArenaWindow.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen",
+      "preLaunchTask": "Glory Arena: Build battle window"
     }
   ]
 }

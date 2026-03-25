@@ -27,6 +27,13 @@
 - Added `tools/build-raylib-lib.ps1` and verified that it builds the official raylib static library through MSBuild on this machine.
 - Added `visual_main.cpp` as the first minimal window entry point.
 - Added `tools/build-raylib-window.cmd` and verified `.build/GloryArenaWindow.exe` compiles and launches.
+- Fixed the first known Chinese text rendering bug in the raylib window by generating the font glyph seed from the actual UI strings instead of a too-small handwritten subset.
+- Added the first interactive window loop: keyboard skill selection, target selection, action confirmation, enemy retaliation, and restart-on-result support.
+- Improved window text rendering by loading the Chinese UI font at a larger base size and switching the texture filter away from the default point sampling.
+- Added the first browser-playable route in the React app at `/glory-arena`, with clickable skill selection, target selection, battle logs, and restart support while keeping native window mode intact.
+- Re-aligned browser and native window battle copy toward the same playful character voice.
+- Switched the browser battle route to a minimal event-queue playback model, so enemy turns, damage, healing, and result messages can be stepped through instead of snapping immediately.
+- Added first-pass browser portrait-card placeholders and light animation feedback for acting, targeting, taking damage, healing, and log entry reveal.
 - Initialized an independent Git repository inside `Glory Arena/`, set `origin` to `https://github.com/DRSFM/Glory-Arena_in-days-gone-by.git`, created the initial local commits, and pushed `main` to GitHub.
 
 ## Open Work
@@ -42,10 +49,11 @@
 
 - `cl.exe` is still not in PATH, so future builds must continue through a VS build environment script unless PATH is configured.
 - Existing binary artifacts may not match future source changes once the code is updated.
+- Rebuilding the window executable while it is still open will fail with `LNK1168` until the running process exits.
 - Future pushes on a fresh machine will require Git Credential Manager login before GitHub operations succeed.
 
 ## Recommended Next Steps
 
-1. Replace static sample UI data in `visual_main.cpp` with real battle-state structures
-2. Decide the first interactive input: target choice or skill choice
+1. Decide how to extract the current browser event queue into a more explicit shared battle-state contract that window mode can gradually follow
+2. Decide whether the next visual step is richer portrait treatment, target-lock feedback, or stronger enemy-turn/result transitions
 3. Decide whether vendored raylib should be trimmed after the first successful remote snapshot

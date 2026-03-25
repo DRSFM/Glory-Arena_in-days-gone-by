@@ -22,6 +22,13 @@ This file stores durable knowledge for the `Glory Arena` subproject.
 - Chinese UI text should be treated as a first-class requirement during visualization, not as a late polish task.
 - The preferred raylib integration strategy is project-local vendoring under `vendor/`, not reliance on a machine-wide global setup.
 - The preferred font strategy is a bundled Chinese-capable font asset under `assets/fonts/`.
+- For raylib UI text, the loaded glyph seed must cover every Chinese string actually drawn on screen, otherwise missing glyphs appear as placeholder characters.
+- For this UI style, custom fonts should be loaded at a larger base size and switched to bilinear filtering; the default point-filtered atlas looks too rough for dense Chinese text.
+- The first interactive window milestone uses keyboard-first controls: direction keys move selection, Enter confirms, and Backspace returns from target selection.
+- The first browser-playable milestone lives in the workspace React app at route `/glory-arena`, while the native window path remains available for local prototype verification.
+- Battle copy should keep the same playful in-character tone across browser and native window modes; browser UI feedback can use small, readable animations without turning combat into a noisy effects demo.
+- The current browser milestone is driven by a minimal battle event queue rather than instant state jumps, so turn playback, hit feedback, and future combat animation should continue to hang off events instead of ad-hoc timers.
+- The first browser character-visual milestone uses lightweight portrait-card placeholders instead of full illustrations; visual clarity should come before detailed art production.
 - The vendored `raylib` source is now present under `vendor/raylib/`.
 - The first Chinese-capable font asset is now present under `assets/fonts/NotoSansCJKsc-Regular.otf`.
 - On this machine, building raylib through the official VS2022 project requires sanitizing duplicate `Path/PATH` environment variables before calling `MSBuild`.
