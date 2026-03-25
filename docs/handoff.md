@@ -34,6 +34,8 @@
 - Re-aligned browser and native window battle copy toward the same playful character voice.
 - Switched the browser battle route to a minimal event-queue playback model, so enemy turns, damage, healing, and result messages can be stepped through instead of snapping immediately.
 - Added first-pass browser portrait-card placeholders and light animation feedback for acting, targeting, taking damage, healing, and log entry reveal.
+- Extracted the browser-side battle state contract into a dedicated module so future event playback and cross-surface sync work has a clearer seam.
+- Shifted the browser battle UI into a stage layout: hero models on the left, monster models on the right, and central effect feedback for the current attack beat.
 - Initialized an independent Git repository inside `Glory Arena/`, set `origin` to `https://github.com/DRSFM/Glory-Arena_in-days-gone-by.git`, created the initial local commits, and pushed `main` to GitHub.
 
 ## Open Work
@@ -54,6 +56,6 @@
 
 ## Recommended Next Steps
 
-1. Decide how to extract the current browser event queue into a more explicit shared battle-state contract that window mode can gradually follow
-2. Decide whether the next visual step is richer portrait treatment, target-lock feedback, or stronger enemy-turn/result transitions
+1. Decide whether the next browser visual step is richer portrait treatment, stronger hit timing, or more distinct role-specific attack effects
+2. Decide how much of the browser event contract should be mirrored into native window mode next
 3. Decide whether vendored raylib should be trimmed after the first successful remote snapshot

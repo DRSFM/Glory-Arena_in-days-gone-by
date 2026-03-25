@@ -29,6 +29,7 @@ This file stores durable knowledge for the `Glory Arena` subproject.
 - Battle copy should keep the same playful in-character tone across browser and native window modes; browser UI feedback can use small, readable animations without turning combat into a noisy effects demo.
 - The current browser milestone is driven by a minimal battle event queue rather than instant state jumps, so turn playback, hit feedback, and future combat animation should continue to hang off events instead of ad-hoc timers.
 - The first browser character-visual milestone uses lightweight portrait-card placeholders instead of full illustrations; visual clarity should come before detailed art production.
+- The browser combat UI now treats the fight space as a stage layout: heroes on the left, enemies on the right, and central effect feedback in the middle. Further browser-side combat visuals should extend that stage instead of falling back to generic dashboard cards.
 - The vendored `raylib` source is now present under `vendor/raylib/`.
 - The first Chinese-capable font asset is now present under `assets/fonts/NotoSansCJKsc-Regular.otf`.
 - On this machine, building raylib through the official VS2022 project requires sanitizing duplicate `Path/PATH` environment variables before calling `MSBuild`.
